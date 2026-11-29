@@ -1,6 +1,6 @@
 package Apoyo_Diciembre2026.VC3P1_PuntoSillaEnUnaMatriz.PuntoSillaMatrizNuevo;
 
-import Apoyo_Diciembre2026.VC3P1_PuntoSillaEnUnaMatriz.PuntoSillaEstricto.PuntoSillaMatriz;
+import Apoyo_Diciembre2026.VC3P1_PuntoSillaEnUnaMatriz.PuntoSillaEstricto.SoloCodigo.PuntoSillaMatriz;
 
 import java.util.Arrays;
 
