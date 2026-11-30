@@ -1,0 +1,19 @@
+int [] resultado = new int [temperaturas.length];
+
+int posicion = 0;
+
+for (int i = temepraturas.length - 1; i >= 0; i--){
+
+     int celsius = temperaturas[i];
+
+     int fahrenheit = celcius * 9 / 5 + 32;
+
+     resultado[posicion] = fahrenheit;
+
+     posicion++;
+
+     }
+
+     return resultado;
+     }
+   }
