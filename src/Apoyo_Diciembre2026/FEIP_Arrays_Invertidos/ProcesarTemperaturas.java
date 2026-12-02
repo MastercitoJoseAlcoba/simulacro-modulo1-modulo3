@@ -1,3 +1,5 @@
+package Apoyo_Diciembre2026.FEIP_Arrays_Invertidos;
+
 public class ProcesarTemperaturas {
 
     public int[] procesarTemperaturas(int[] temperaturas) {

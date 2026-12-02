@@ -1,3 +1,5 @@
+package Apoyo_Diciembre2026.FEIP_Arrays_Invertidos;
+
 public class InvertirModificar {
 
     public int[] invertirModificar(int[] numeros) {
@@ -8,9 +10,14 @@ public class InvertirModificar {
 
             resultado[i] = numeros[numeros.length - 1 - i];
 
-            resultado[i] = (resultado[i] % 2 == 0)
-                    ? resultado[i] * 2
-                    : resultado[i] * 3;
+            if (resultado[i] % 2 == 0) {
+
+                resultado[i] = resultado[i] * 2;
+
+            } else {
+
+                resultado[i] = resultado[i] * 3;
+            }
         }
 
         return resultado;
