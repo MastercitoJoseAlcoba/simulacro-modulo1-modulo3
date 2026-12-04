@@ -9,12 +9,14 @@ public class GenerarColumnas {
         for (int i = 0; i < dimension; i++) {
             for (int j = 0; j < dimension; j++) {
 
+                // Resuelve la lógica para llenar las columnas extremas con el valor 7
                 if (j == 0 || j == dimension - 1) {
                     resultado[i][j] = 7;
                 }
 
                 System.out.print(resultado[i][j]);
 
+                // Agregar un espacio entre los elementos de la misma fila
                 if (j < dimension - 1) {
                     System.out.print(" ");
                 }
@@ -22,5 +24,7 @@ public class GenerarColumnas {
 
             System.out.println();
         }
+
     }
+
 }
