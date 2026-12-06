@@ -2,7 +2,7 @@ package Apoyo_Diciembre2026.Simulacro_FEIP_ChatGPT;
 
 public abstract class Trabajador {
 
-    private double salarioBase;
+    private final double salarioBase;
 
     public Trabajador(double salarioBase) {
         this.salarioBase = salarioBase;
