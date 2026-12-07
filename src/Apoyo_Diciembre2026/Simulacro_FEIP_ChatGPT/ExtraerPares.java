@@ -10,18 +10,18 @@ public class ExtraerPares {
 
         List<Integer> resultado = new ArrayList<>();
 
-        int cantidad = pila.size();
+        int cantidad = pila.size(); // Guardamos el tamaño
 
-        for (int i = 0; i < cantidad; i++) {
+        for (int i = 0; i < cantidad; i++) { // Recorremos la pila
 
-            int numero = pila.pop();
+            int numero = pila.pop(); // Extraemos el elemento del tope y eliminamos de la misma pila.
 
-            if (numero % 2 == 0) {
+            if (numero % 2 == 0) { // Verificamos si el número es par
 
-                resultado.add(numero);
+                resultado.add(numero); // Agregamos el número par al resultado
             }
         }
 
-        return resultado;
+        return resultado; // Retornamos la lista de números pares
     }
 }

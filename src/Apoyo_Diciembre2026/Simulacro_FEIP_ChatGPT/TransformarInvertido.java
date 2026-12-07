@@ -15,9 +15,11 @@ public class TransformarInvertido {
             int valor = numeros[numeros.length - 1 - i];
 
             if (valor < 0) {
-                valor = -valor;
+                valor = Math.abs(valor);
+
             } else if (valor % 2 == 0) {
                 valor = valor * 2;
+
             } else {
                 valor = valor * 3;
             }
