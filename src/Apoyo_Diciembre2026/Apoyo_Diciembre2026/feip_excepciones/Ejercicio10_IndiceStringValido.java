@@ -1,0 +1,15 @@
+public class Ejercicio10_IndiceStringValido {
+    public static void main(String[] args) {
+        try {
+            System.out.print("A");
+            String palabra = "Java";
+            char letra = palabra.charAt(0);
+            System.out.print("B");
+        } catch (StringIndexOutOfBoundsException e) {
+            System.out.print("C");
+        } finally {
+            System.out.print("D");
+        }
+        System.out.print("E");
+    }
+}
