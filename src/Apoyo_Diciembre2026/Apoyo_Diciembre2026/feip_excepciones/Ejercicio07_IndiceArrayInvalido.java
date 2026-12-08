@@ -1,3 +1,5 @@
+package Apoyo_Diciembre2026.Apoyo_Diciembre2026.feip_excepciones;
+
 public class Ejercicio07_IndiceArrayInvalido {
     public static void main(String[] args) {
         try {
