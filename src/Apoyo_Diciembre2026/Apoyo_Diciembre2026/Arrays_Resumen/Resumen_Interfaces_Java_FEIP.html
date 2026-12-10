@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Interfaces Java — FEIP</title><style>
+:root{color-scheme:dark;--bg:#0f172a;--panel:#1e293b;--text:#e2e8f0;--accent:#38bdf8;--line:#334155}*{box-sizing:border-box}body{background:var(--bg);color:var(--text);font:16px/1.65 system-ui,sans-serif;max-width:980px;margin:auto;padding:30px}h1,h2{color:var(--accent)}h1{font-size:2.4rem;line-height:1.15;margin-bottom:8px}h2{border-bottom:1px solid var(--line);padding-bottom:8px;margin-top:36px}h3{color:#fbbf24}a{color:var(--accent)}pre{background:#020617;border-left:4px solid var(--accent);border-radius:6px;padding:16px;overflow:auto}code{font-family:Consolas,monospace;color:#86efac}table{width:100%;border-collapse:collapse;margin:16px 0}th,td{border:1px solid var(--line);padding:10px;text-align:left;vertical-align:top}th{background:var(--panel);color:var(--accent)}tr:nth-child(even){background:var(--panel)}.note{background:#172554;padding:16px;border-left:4px solid var(--accent);border-radius:6px}.error{color:#fca5a5}.ok{color:#86efac}header,footer{border-bottom:1px solid var(--line);padding-bottom:16px}footer{margin-top:32px;color:#94a3b8;text-align:center}details{padding:10px;border-bottom:1px solid var(--line)}summary{cursor:pointer}button{background:var(--panel);color:var(--text);border:1px solid var(--line);padding:8px 14px;border-radius:6px;cursor:pointer}nav{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0}@media(max-width:600px){body{padding:16px}h1{font-size:1.8rem}th,td{padding:7px;font-size:.9rem}}@media print{:root{color-scheme:light;--bg:#fff;--panel:#f3f4f6;--text:#111;--accent:#123b61;--line:#aaa}body{padding:0;font-size:11pt}pre,.note{background:#f4f4f4;white-space:pre-wrap}code,h3,.error,.ok{color:#111}button,nav{display:none}pre,table{break-inside:avoid}h2{break-after:avoid}}
+</style></head><body><header><p>UTEC 2026 · FEIP · Programación orientada a objetos</p><h1>Interfaces en Java</h1><p>Resumen de estudio para el examen — José Enrique</p><button onclick="window.print()">Imprimir / Guardar como PDF</button></header><nav><a href="#concepto">Concepto</a><a href="#polimorfismo">Polimorfismo</a><a href="#reglas">Reglas</a><a href="#metodos">Métodos</a><a href="#herencia">Herencia</a><a href="#comparacion">Comparación</a><a href="#errores">Errores</a><a href="#preguntas">Preguntas</a></nav>
+<h2 id="concepto">1. ¿Qué es una interfaz?</h2><p>Una interfaz es un <strong>contrato</strong> que establece los métodos que una clase debe proporcionar. Se declara con <code>interface</code>.</p><pre><code>public interface Animal {
+    void hacerSonido();
+}</code></pre><div class="note">La interfaz define qué debe hacerse. La clase determina cómo hacerlo.</div>
+<h2>2. Implementación de una interfaz</h2><p>Una clase utiliza <code>implements</code>.</p><pre><code>public class Perro implements Animal {
+    @Override
+    public void hacerSonido() {
+        System.out.println("Guau");
+    }
+}</code></pre><p><code>@Override</code> es recomendable, pero no obligatorio. El método que implementa un método público de la interfaz debe ser público.</p>
+<h2 id="polimorfismo">3. Polimorfismo</h2><pre><code>public class Gato implements Animal {
+    @Override
+    public void hacerSonido() {
+        System.out.println("Miau");
+    }
+}</code></pre><pre><code>Animal a1 = new Perro();
+Animal a2 = new Gato();
+a1.hacerSonido();
+a2.hacerSonido();</code></pre><p>Salida:</p><pre><code>Guau
+Miau</code></pre><p>El método de instancia sobrescrito que se ejecuta depende del objeto real. El tipo de referencia determina qué métodos están disponibles en tiempo de compilación.</p>
+<h2 id="reglas">4. Características fundamentales</h2><table><thead><tr><th>Pregunta</th><th>Respuesta</th></tr></thead><tbody><tr><td>¿Instanciación directa?</td><td>No</td></tr><tr><td>¿Constructores?</td><td>No</td></tr><tr><td>¿Métodos abstractos?</td><td>Sí</td></tr><tr><td>¿Constantes?</td><td>Sí</td></tr><tr><td>¿Métodos con cuerpo?</td><td>Sí</td></tr><tr><td>¿Una clase puede implementar varias interfaces?</td><td>Sí</td></tr><tr><td>¿Una interfaz puede extender varias interfaces?</td><td>Sí</td></tr><tr><td>¿Polimorfismo?</td><td>Sí</td></tr><tr><td>¿Atributos de instancia?</td><td>No</td></tr><tr><td>¿Una clase concreta debe implementar todos los métodos abstractos?</td><td>Sí, salvo que ya herede una implementación válida.</td></tr></tbody></table>
+<h2>5. Modificadores implícitos</h2><h3>Métodos abstractos</h3><pre><code>void dibujar();
+// Equivale a:
+public abstract void dibujar();</code></pre><h3>Campos</h3><pre><code>double PI = 3.1416;
+// Equivale a:
+public static final double PI = 3.1416;</code></pre><p>Los campos son públicos, estáticos y finales. Deben inicializarse.</p>
+<h2 id="metodos">6. Tipos de métodos</h2><table><tr><th>Tipo</th><th>¿Cuerpo?</th><th>¿Implementación obligatoria?</th></tr><tr><td>abstract</td><td>No</td><td>Sí, en clases concretas*</td></tr><tr><td>default</td><td>Sí</td><td>No, salvo conflictos que deban resolverse</td></tr><tr><td>static</td><td>Sí</td><td>No</td></tr><tr><td>private</td><td>Sí</td><td>No</td></tr></table><p>* Salvo implementación válida heredada.</p><h3>default</h3><pre><code>public interface Animal {
+    void hacerSonido();
+    default void dormir() {
+        System.out.println("Durmiendo");
+    }
+}</code></pre><p>Proporciona una implementación predeterminada.</p><h3>static</h3><pre><code>public interface Calculadora {
+    static int sumar(int a, int b) {
+        return a + b;
+    }
+}
+// Desde otro método:
+Calculadora.sumar(5, 3);</code></pre><p>Se invoca mediante el nombre de la interfaz. Los métodos privados, disponibles desde Java 9, sirven como auxiliares internos de la interfaz.</p>
+<h2 id="herencia">7. Múltiples interfaces</h2><pre><code>interface Volador {
+    void volar();
+}
+interface Nadador {
+    void nadar();
+}
+class Pato implements Volador, Nadador {
+    public void volar() {
+        System.out.println("Volando");
+    }
+    public void nadar() {
+        System.out.println("Nadando");
+    }
+}</code></pre><p>Una clase puede extender una sola clase e implementar varias interfaces.</p><pre><code>// Ejemplo de declaración:
+class Pato extends Ave implements Volador, Nadador {
+    // Implementar los métodos abstractos pendientes.
+}</code></pre>
+<h2>8. Herencia entre interfaces</h2><pre><code>interface Animal {
+    void comer();
+}
+interface Mascota extends Animal {
+    void jugar();
+}
+class Perro implements Mascota {
+    public void comer() {
+        System.out.println("Comiendo");
+    }
+    public void jugar() {
+        System.out.println("Jugando");
+    }
+}</code></pre><p>Entre interfaces se utiliza <code>extends</code>.</p>
+<h2 id="comparacion">9. Interfaz vs. clase abstracta</h2><table><tr><th>Característica</th><th>Interfaz</th><th>Clase abstracta</th></tr><tr><td>Declaración</td><td>interface</td><td>abstract class</td></tr><tr><td>Relación con una clase</td><td>implements</td><td>extends</td></tr><tr><td>Constructores</td><td>No</td><td>Sí</td></tr><tr><td>Atributos de instancia</td><td>No</td><td>Sí</td></tr><tr><td>Métodos abstractos</td><td>Sí</td><td>Sí</td></tr><tr><td>Métodos concretos</td><td>Sí</td><td>Sí</td></tr><tr><td>Instanciación directa</td><td>No</td><td>No</td></tr><tr><td>Múltiples por clase</td><td>Sí</td><td>No</td></tr><tr><td>Polimorfismo</td><td>Sí</td><td>Sí</td></tr></table>
+<h2 id="errores">10. Errores frecuentes de examen</h2><p class="error">Error 1: instanciar una interfaz.</p><pre><code>Animal a = new Animal(); // Error
+Animal a = new Perro();  // Correcto</code></pre><p class="error">Error 2: usar extends cuando Animal es una interfaz.</p><pre><code>class Perro extends Animal {} // Error
+// La relación correcta es implements.</code></pre><p class="error">Error 3: reducir la visibilidad del método.</p><pre><code>class Perro implements Animal {
+    void hacerSonido() {} // Error: falta public
+}</code></pre><p class="error">Error 4: no implementar los métodos abstractos.</p><pre><code>class Perro implements Animal {} // Error
+abstract class Perro implements Animal {} // Válido</code></pre><p class="error">Error 5: reasignar una constante.</p><pre><code>Figura.PI = 5; // Error: campo final</code></pre><p class="error">Error 6: creer que @Override es obligatorio.</p><p>No lo es. La implementación debe respetar la firma y las reglas de sobrescritura.</p>
+<h2 id="preguntas">11. Preguntas típicas de examen</h2><p>Intentá responder antes de desplegar la solución.</p>
+<details><summary>1. ¿Una interfaz puede instanciarse directamente?</summary>No.</details><details><summary>2. ¿Tiene constructores?</summary>No.</details><details><summary>3. ¿Una clase puede implementar varias interfaces?</summary>Sí.</details><details><summary>4. ¿Puede extender varias clases?</summary>No.</details><details><summary>5. ¿Cómo implementa una clase una interfaz?</summary>implements.</details><details><summary>6. ¿Cómo hereda una interfaz de otra?</summary>extends.</details><details><summary>7. ¿Modificadores implícitos de métodos abstractos?</summary>public abstract.</details><details><summary>8. ¿Modificadores implícitos de los campos?</summary>public static final.</details><details><summary>9. ¿Qué método ofrece una implementación predeterminada?</summary>default.</details><details><summary>10. ¿Es siempre obligatorio sobrescribir default?</summary>No.</details><details><summary>11. ¿Permite polimorfismo?</summary>Sí.</details><details><summary>12. ¿Una clase abstracta puede dejar métodos sin implementar?</summary>Sí.</details><details><summary>13. ¿Qué métodos pueden tener cuerpo?</summary>default, static y private.</details><details><summary>14. ¿Es obligatorio @Override?</summary>No.</details><details><summary>15. ¿Puede reasignarse una constante de interfaz?</summary>No.</details>
+<h2>12. Reglas de oro para FEIP</h2><table><tr><th>Relación</th><th>Palabra reservada</th></tr><tr><td>Clase → Clase</td><td>extends</td></tr><tr><td>Clase → Interfaz</td><td>implements</td></tr><tr><td>Interfaz → Interfaz</td><td>extends</td></tr></table><div class="note"><strong>INTERFAZ = CONTRATO.</strong><br>No tiene constructores ni atributos de instancia. No se instancia directamente. Permite polimorfismo y múltiples interfaces. Métodos abstractos: public abstract. Campos: public static final.</div>
+<h2>13. Los cuatro pilares de POO</h2><table><tr><th>Concepto</th><th>Significado</th></tr><tr><td>Abstracción</td><td>Representa las características esenciales.</td></tr><tr><td>Encapsulamiento</td><td>Controla el acceso al estado interno.</td></tr><tr><td>Herencia</td><td>Permite reutilizar y especializar características.</td></tr><tr><td>Polimorfismo</td><td>Un mismo contrato, diferentes comportamientos.</td></tr></table><div class="note">La interfaz define QUÉ hacer. La clase determina CÓMO hacerlo.</div><p><small>Los fragmentos Java son ejemplos independientes; no deben pegarse todos en una única clase o archivo.</small></p><footer>José Enrique · UTEC 2026 · Repaso FEIP</footer></body></html>
