@@ -3,7 +3,7 @@ package LoQueVaRealmenteParaUnExamenDeFEIP.feip.EjerciciosFEIP_Diciembre_Examen.
 import java.util.ArrayList;
 import java.util.List;
 
-public class Ejercicio51_FiltrarPalabras_AYE_Examen {
+public class FiltrarPalabras_AYE_Examen {
 
     public List<String> filtrarPalabras(List<String> palabras) {
 

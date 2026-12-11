@@ -3,7 +3,7 @@ package LoQueVaRealmenteParaUnExamenDeFEIP.feip.EjerciciosFEIP_Diciembre_Examen.
 import java.util.ArrayList;
 import java.util.List;
 
-public class Ejercicio52_FiltrarCadenas_AyE_ConMainIncluido {
+public class FiltrarCadenas_AyE_ConMainIncluido {
     public static void main(String[] args) {
         List<String> palabras = new ArrayList<>();
         palabras.add("Hola");

@@ -1,6 +1,6 @@
 package LoQueVaRealmenteParaUnExamenDeFEIP.feip.EjerciciosFEIP_Diciembre_Examen.Matriz_INT_VALUE;
 
-public class Ejercicio21_SumarFilasVoid {
+public class SumarFilasVoid {
     static void main() {
 
     }
