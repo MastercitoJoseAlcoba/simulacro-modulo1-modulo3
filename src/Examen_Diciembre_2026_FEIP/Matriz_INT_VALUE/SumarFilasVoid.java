@@ -1,7 +1,7 @@
 package Examen_Diciembre_2026_FEIP.Matriz_INT_VALUE;
 
 public class SumarFilasVoid {
-    static void main() {
+    public static void main(String[] args) {
 
     }
 

@@ -4,6 +4,7 @@ package Examen_Diciembre_2026_FEIP.ArrayInvertido;
 // Clase independiente para practicar en IntelliJ o CodeRunner.
 public class DuplicarParesTriplicarImpares {
 
+
     // Recibe un array de int y devuelve un nuevo array de int.
     public int[] invertir(int[] datos) {
 
