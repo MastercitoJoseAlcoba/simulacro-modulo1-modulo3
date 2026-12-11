@@ -26,6 +26,7 @@ public class SumarFilasVoid {
             }
 
             // Imprimimos la suma de cada fila
+            // Formato de salida: Fila indice: suma
             System.out.println("Fila " + i + ": " + suma);
 
             // Buscamos la fila con mayor suma
@@ -35,7 +36,8 @@ public class SumarFilasVoid {
             }
         }
 
-        // Imprimimos la fila con mayor suma
+        // Imprimimos la fila con mayor suma.
+        // Formato de salida: La fila con mayor suma es la fila indice, con una suma de valor.
         System.out.println("La fila con mayor suma es la fila "
                 + filaMayor + ", con una suma de " + mayorSuma + ".");
     }
