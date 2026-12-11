@@ -12,7 +12,7 @@ public class Entrega {
         System.out.println("Departamento: " + entrega2.getDepartamento());
         System.out.println("Cantidad de entregas: " + entrega2.getDistanciaMetros());
 
-        Entrega entrega3 = new Entrega("", "", 0);
+        Entrega entrega3 = new Entrega(" ", " ", 0);
         System.out.println("Nombre: " + entrega3.getNombre());
         System.out.println("Departamento: " + entrega3.getDepartamento());
         System.out.println("Cantidad de entregas: " + entrega3.getDistanciaMetros());
@@ -25,8 +25,8 @@ public class Entrega {
 
     // Constructor vacio
     public Entrega(){
-        this.nombre = "";
-        this.departamento = "";
+        this.nombre = "Departamento sin nombre";
+        this.departamento = "Ruta sin definir";
         this.distanciaMetros = 0;
     }
 
